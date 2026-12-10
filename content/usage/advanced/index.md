@@ -276,11 +276,28 @@ While modifying the mission name it is possible to restore the previous name, in
 make a mistake.
 
 ##### Alerter
-The alerter mini-widget allows displaying Cockpit's [alerts](#alerts-1), along with their severity:
+The Alerter mini-widget shows Cockpit's [alerts](#alerts-1) one at a time and keeps a history of them, so you can follow what the vehicle and the application report while you operate. By default it sits in the centre of the top bar:
+
 {{ easy_image(src="alert-mini-widget", width=400, center=true) }}
 
-Hovering over the widget displays a scrollable history:
+This widget is colour-coded by severity, and when several alerts are waiting, the widget shows the most severe first:
+
+| Level | Colour |
+| --- | --- |
+| Critical | Red, blinking |
+| Error | Red |
+| Warning | Orange |
+| Info | Blue |
+| Success | Green |
+
+You can also see the history of alerts if you hover over the Alerter widget, and keep it frozen if you click on the "lock" icon:
 {{ easy_image(src="alert-history", width=450, center=true) }}
+
+Configuration allows disabling the colour coding for that widget, and adjusting the global
+[voice alert settings](#alerts):
+{{ easy_image(src="alert-mini-widget-config", width=300, center=true) }}
+
+Some important information: the history covers the current session only. Cockpit does not keep it after you close or reload the application. If you need to check alerts from an earlier session, see the [System/Application Logs](#system-application-logs) section.
 
 ##### Power/Battery Indicator
 For vehicles with power monitoring, the power indicator can show the live voltage level, and the instantaneous current or power draw (or alternating between both):
@@ -294,10 +311,6 @@ The icon also displays the remaining battery proportion, for systems that provid
 ##### Date and Time
 The current date and time can be displayed in a mini-widget:
 {{ easy_image(src="clock-mini-widget", width=150, center=true) }}
-
-{% note() %}
-If the time is needed in seconds, see the [Alerter](#alerter).
-{% end %}
 
 #### Connection Statuses
 
